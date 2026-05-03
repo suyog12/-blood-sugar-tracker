@@ -8,7 +8,7 @@ export function isConfigured() {
 export async function fetchBin() {
   const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
     headers: {
-      'X-Master-Key': API_KEY,
+      'X-Access-Key': API_KEY,
       'X-Bin-Meta': 'false'
     }
   })
@@ -26,7 +26,7 @@ export async function updateBin(payload) {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
-      'X-Master-Key': API_KEY
+      'X-Access-Key': API_KEY
     },
     body: JSON.stringify(payload)
   })
